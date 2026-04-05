@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dong Xu | Academic Homepage</title>
+  <meta name="description" content="Academic homepage of Dong Xu, PhD student at UC Merced working on CXL, distributed training, LLM systems, and heterogeneous memory." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1c1c1c;
+      --muted: #5f6368;
+      --border: #e5e7eb;
+      --link: #1a73e8;
+      --soft: #f8f9fa;
+      --max: 980px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding: 34px 0 60px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 30px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+
+    .photo {
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.1rem;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .intro p {
+      margin: 0 0 14px;
+    }
+
+    .links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    section {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+    }
+
+    .section-note {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .pub-item,
+    .entry {
+      margin-bottom: 14px;
+    }
+
+    .pub-title,
+    .entry-title {
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 50px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 760px) {
+      .intro,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .photo {
+        max-width: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="#top">Dong Xu</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#service">Service</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section style="border-top: none; padding-top: 0;">
+        <div class="intro">
+          <div class="photo">Add your photo here</div>
+          <div>
+            <h1>Dong Xu</h1>
+            <p class="subtitle">
+              PhD Student, University of California, Merced
+            </p>
+            <p>
+              I am a PhD student at UC Merced working on computer systems for modern AI workloads.
+              My research focuses on CXL-based memory systems, collective communication, distributed
+              training, heterogeneous memory, and large language model infrastructure.
+            </p>
+            <p>
+              I am interested in building practical systems that improve communication efficiency,
+              memory utilization, and scalability for large-model training and HPC workloads.
+            </p>
+            <div class="links">
+              <a href="mailto:your_email@example.com">Email</a>
+              <a href="https://github.com/your-github-username" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="#">Google Scholar</a>
+              <a href="#">CV</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          My recent work explores how shared CXL memory pools can support inter-GPU communication,
+          how collective communication can be redesigned for emerging memory architectures, and how
+          modern AI systems can better use heterogeneous memory resources.
+        </p>
+        <p>
+          I also work on practical performance analysis for distributed training systems, including
+          GPU communication behavior, NCCL-based workloads, and HPC cluster tuning.
+        </p>
+      </section>
+
+      <section id="research">
+        <h2>Research Interests</h2>
+        <ul>
+          <li>CXL memory systems and shared memory pools</li>
+          <li>Collective communication for distributed AI training</li>
+          <li>Large language model systems and infrastructure</li>
+          <li>Heterogeneous memory and memory management</li>
+          <li>High-performance computing and performance optimization</li>
+        </ul>
+      </section>
+
+      <section id="publications">
+        <h2>Selected Publications</h2>
+        <p class="section-note">Replace the entries below with your actual papers and links.</p>
+
+        <div class="pub-item">
+          <div class="pub-title">Paper Title</div>
+          <div><strong>Dong Xu</strong>, Coauthor A, Coauthor B</div>
+          <div class="meta">Conference / Journal, Year</div>
+          <div><a href="#">[PDF]</a> <a href="#">[Code]</a> <a href="#">[Slides]</a></div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-title">Paper Title</div>
+          <div>Coauthor A, <strong>Dong Xu</strong>, Coauthor C</div>
+          <div class="meta">Conference / Journal, Year</div>
+          <div><a href="#">[PDF]</a></div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Selected Projects</h2>
+
+        <div class="entry">
+          <div class="entry-title">CXL-CCL</div>
+          <div>
+            A collective communication framework that uses a shared CXL memory pool as an intermediate
+            buffer for inter-GPU communication, designed to improve bandwidth aggregation and overlap.
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title">LLM Training System Analysis</div>
+          <div>
+            Performance studies on communication overhead, GPU bandwidth utilization, and system bottlenecks
+            in distributed large-model training.
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title">Heterogeneous Memory Experiments</div>
+          <div>
+            Experimental studies on memory placement, device-aware communication, and application behavior
+            across multiple memory tiers.
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="two-col">
+          <div>
+            <div class="entry">
+              <div class="entry-title">University of California, Merced</div>
+              <div class="meta">PhD Student</div>
+              <div>
+                Research on CXL, distributed training, collective communication, and memory systems for AI workloads.
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="entry">
+              <div class="entry-title">Technical Skills</div>
+              <div>
+                Python, C/C++, PyTorch, CUDA, NCCL, MPI, Slurm, Linux, performance analysis, HPC systems.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="service">
+        <h2>Teaching and Service</h2>
+        <ul>
+          <li>Add your teaching assistant work, mentoring, or course support here.</li>
+          <li>Add paper reviewing, seminar organization, or academic service here.</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:your_email@example.com">your_email@example.com</a></p>
+        <p>GitHub: <a href="https://github.com/your-github-username" target="_blank" rel="noreferrer">your-github-username</a></p>
+        <p>Google Scholar: <a href="#">Add your scholar profile</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Dong Xu. Built for GitHub Pages.
+    </div>
+  </footer>
+</body>
+</html>
