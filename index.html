@@ -1,345 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dong Xu | Academic Homepage</title>
-  <meta name="description" content="Academic homepage of Dong Xu, PhD student at UC Merced working on CXL, distributed training, LLM systems, and heterogeneous memory." />
-  <style>
-    :root {
-      --bg: #ffffff;
-      --text: #1c1c1c;
-      --muted: #5f6368;
-      --border: #e5e7eb;
-      --link: #1a73e8;
-      --soft: #f8f9fa;
-      --max: 980px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dong Xu — PhD Student, UC Merced</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #fff; color: #111; font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.75; }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
+/* NAV */
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; border-bottom: 1px solid #e8e8e8; position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); z-index: 100; }
+.topbar-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #111; text-decoration: none; }
+.topbar-nav { display: flex; gap: 32px; list-style: none; }
+.topbar-nav a { font-size: 14px; color: #666; text-decoration: none; transition: color 0.15s; }
+.topbar-nav a:hover { color: #111; }
 
-    a {
-      color: var(--link);
-      text-decoration: none;
-    }
+/* HERO */
+.hero-wrap { max-width: 960px; margin: 0 auto; padding: 0 48px; }
+.hero { display: grid; grid-template-columns: 1fr 200px; gap: 64px; padding: 72px 0 64px; border-bottom: 1px solid #e8e8e8; }
+.hero-photo { width: 170px; height: 210px; background: #f0ede8; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 36px; color: #bbb; align-self: start; margin-top: 6px; }
+.hero-h1 { font-family: 'Playfair Display', serif; font-size: 54px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: #111; margin-bottom: 6px; }
+.hero-title { font-size: 14px; color: #888; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 28px; }
+.hero-title span { color: #111; font-weight: 500; }
+.hero-bio { font-size: 17px; color: #444; line-height: 1.8; max-width: 560px; margin-bottom: 28px; }
+.hero-links { display: flex; gap: 12px; align-items: center; margin-bottom: 32px; }
+.link-primary { font-size: 14px; font-weight: 500; background: #111; color: #fff; padding: 9px 18px; border-radius: 2px; text-decoration: none; transition: background 0.15s; }
+.link-primary:hover { background: #333; }
+.link-sec { font-size: 14px; color: #666; text-decoration: none; border-bottom: 1px solid #ccc; padding-bottom: 1px; transition: color 0.15s, border-color 0.15s; }
+.link-sec:hover { color: #111; border-color: #111; }
+.interests { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { font-size: 12px; color: #666; border: 1px solid #ddd; border-radius: 100px; padding: 5px 12px; background: #fafafa; }
 
-    a:hover {
-      text-decoration: underline;
-    }
+/* CONTENT */
+.content { max-width: 960px; margin: 0 auto; padding: 0 48px; }
+.section { padding: 52px 0; border-bottom: 1px solid #e8e8e8; }
+.section:last-child { border-bottom: none; }
+.sec-label { font-size: 20px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #111; margin-bottom: 30px; }
 
-    .container {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-    }
+/* NEWS */
+.news-item { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 12px 0; border-bottom: 1px solid #ececec; align-items: baseline; }
+.news-item:last-child { border-bottom: none; }
+.news-date { font-size: 15px; font-weight: 600; color: #111; white-space: nowrap; }
+.news-body { font-size: 15px; color: #444; line-height: 1.7; }
+.news-body b { color: #111; font-weight: 500; }
+.chip { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; margin-right: 6px; }
+.chip-paper { background: #eef3ff; color: #3366cc; }
+.chip-intern { background: #fff4ec; color: #b85c00; }
+.chip-service { background: #f0faf4; color: #1a7a44; }
 
-    header {
-      border-bottom: 1px solid var(--border);
-      background: #fff;
-    }
+/* PUBLICATIONS */
+.pub { padding: 20px 0; border-bottom: 1px solid #f2f2f2; display: grid; grid-template-columns: 78px 1fr; gap: 20px 24px; align-items: center; }
+.pub:last-child { border-bottom: none; }
+.pub-badge { background: #fff; border: 1px solid #111; border-radius: 6px; padding: 6px 8px; text-align: center; font-size: 12px; font-weight: 700; color: #111; letter-spacing: 0.03em; line-height: 1.35; width: 62px; min-height: 62px; display: flex; align-items: center; justify-content: center; }
+.pub-venue { font-size: 13px; color: #111; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; font-weight: 700; }
+.pub-title { font-size: 16px; font-weight: 500; color: #111; line-height: 1.55; margin-bottom: 6px; }
+.pub-authors { font-size: 13px; color: #888; line-height: 1.75; }
+.pub-authors b { color: #333; font-weight: 500; }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 0;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+/* EXPERIENCE */
+.exp-item { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid #ececec; align-items: start; }
+.exp-item:last-child { border-bottom: none; }
+.exp-period { font-size: 15px; font-weight: 600; color: #111; padding-top: 2px; line-height: 1.7; }
+.exp-company { font-size: 16px; font-weight: 500; color: #111; margin-bottom: 2px; }
+.exp-role { font-size: 14px; color: #555; margin-bottom: 8px; }
+.exp-bullets { list-style: none; padding: 0; }
+.exp-bullets li { font-size: 14px; color: #666; line-height: 1.7; padding-left: 14px; position: relative; margin-bottom: 5px; }
+.exp-bullets li::before { content: '–'; position: absolute; left: 0; color: #ccc; }
 
-    .brand {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+/* EDUCATION */
+.edu-row { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 14px 0; border-bottom: 1px solid #ececec; align-items: start; }
+.edu-row:last-child { border-bottom: none; }
+.edu-period { font-size: 15px; font-weight: 600; color: #111; padding-top: 2px; }
+.edu-school { font-size: 16px; font-weight: 500; color: #111; margin-bottom: 3px; }
+.edu-deg { font-size: 14px; color: #555; margin-bottom: 2px; }
+.edu-note { font-size: 13px; color: #aaa; }
 
-    nav {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+/* SERVICE */
+.service-cols { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 520px; }
+.service-group-label { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 14px; letter-spacing: 0.02em; }
+.service-list { list-style: none; }
+.service-list li { font-size: 14px; color: #555; padding: 7px 0; border-bottom: 1px solid #f2f2f2; }
+.service-list li:last-child { border-bottom: none; }
 
-    nav a {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+/* FOOTER */
+.footer { border-top: 1px solid #e8e8e8; padding: 28px 48px; display: flex; justify-content: space-between; align-items: center; }
+.footer-left { font-size: 13px; color: #aaa; line-height: 2; }
+.footer-left a { color: #666; text-decoration: none; border-bottom: 1px solid #ddd; }
+.footer-right { font-size: 12px; color: #ccc; }
 
-    main {
-      padding: 34px 0 60px;
-    }
 
-    .intro {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 30px;
-      align-items: start;
-      margin-bottom: 34px;
-    }
+  .section#news .sec-label { font-size: 20px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #111; margin-bottom: 30px; }
 
-    .photo {
-      width: 100%;
-      aspect-ratio: 1 / 1.1;
-      border: 1px solid var(--border);
-      background: var(--soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 2.1rem;
-      line-height: 1.15;
-    }
-
-    .subtitle {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .intro p {
-      margin: 0 0 14px;
-    }
-
-    .links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    section {
-      padding: 20px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.35rem;
-    }
-
-    .section-note {
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    ul {
-      margin: 10px 0 0;
-      padding-left: 20px;
-    }
-
-    li {
-      margin-bottom: 10px;
-    }
-
-    .pub-item,
-    .entry {
-      margin-bottom: 14px;
-    }
-
-    .pub-title,
-    .entry-title {
-      font-weight: 700;
-    }
-
-    .meta {
-      color: var(--muted);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0 50px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 760px) {
-      .intro,
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-
-      .photo {
-        max-width: 220px;
-      }
-    }
-  </style>
+@media (max-width: 720px) {
+  .topbar { padding: 16px 24px; }
+  .topbar-nav { gap: 20px; }
+  .hero-wrap, .content { padding: 0 24px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 40px; }
+  .hero-photo { display: none; }
+  .hero-h1 { font-size: 40px; }
+  .news-item, .pub, .exp-item, .edu-row { grid-template-columns: 1fr; gap: 6px; }
+  .service-cols { grid-template-columns: 1fr; gap: 28px; }
+  .footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="container topbar">
-      <a class="brand" href="#top">Dong Xu</a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#service">Service</a>
-        <a href="#contact">Contact</a>
-      </nav>
+
+<nav>
+  <div class="topbar">
+    <a href="#" class="topbar-name">Dong Xu</a>
+    <ul class="topbar-nav">
+      <li><a href="#news">News</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#service">Service</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero-wrap">
+  <div class="hero">
+    <div>
+      <h1 class="hero-h1">Dong Xu</h1>
+      <div class="hero-title">PhD Student &nbsp;·&nbsp; <span>UC Merced</span> &nbsp;·&nbsp; <a href="https://faculty.ucmerced.edu/dong-li/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid #ddd;">PASA Lab</a></div>
+      <p class="hero-bio">I build efficient and scalable systems for large AI models. My research spans machine learning systems, distributed training, heterogeneous memory, and CXL-based interconnects — pushing the boundaries of what large models can run on.</p>
+      <div class="hero-links">
+        <a href="https://scholar.google.com/citations?user=ls6N0ggAAAAJ&hl=en" target="_blank" class="link-primary">Google Scholar</a>
+        <a href="mailto:dxu17@ucmerced.edu" class="link-sec">dxu17@ucmerced.edu</a>
+        <a href="#" class="link-sec">CV</a>
+      </div>
+      <div class="interests">
+        <span class="pill">LLM Training</span>
+        <span class="pill">LLM Inference</span>
+        <span class="pill">CXL Memory</span>
+        <span class="pill">Distributed Systems</span>
+        <span class="pill">Tiered Memory</span>
+        <span class="pill">CUDA / NCCL</span>
+      </div>
     </div>
-  </header>
+    <div class="hero-photo">DX</div>
+  </div>
+</div>
 
-  <main id="top">
-    <div class="container">
-      <section style="border-top: none; padding-top: 0;">
-        <div class="intro">
-          <div class="photo">Add your photo here</div>
-          <div>
-            <h1>Dong Xu</h1>
-            <p class="subtitle">
-              PhD Student, University of California, Merced
-            </p>
-            <p>
-              I am a PhD student at UC Merced working on computer systems for modern AI workloads.
-              My research focuses on CXL-based memory systems, collective communication, distributed
-              training, heterogeneous memory, and large language model infrastructure.
-            </p>
-            <p>
-              I am interested in building practical systems that improve communication efficiency,
-              memory utilization, and scalability for large-model training and HPC workloads.
-            </p>
-            <div class="links">
-              <a href="mailto:your_email@example.com">Email</a>
-              <a href="https://github.com/your-github-username" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="#">Google Scholar</a>
-              <a href="#">CV</a>
-            </div>
-          </div>
-        </div>
-      </section>
+<div class="content">
 
-      <section id="about">
-        <h2>About</h2>
-        <p>
-          My recent work explores how shared CXL memory pools can support inter-GPU communication,
-          how collective communication can be redesigned for emerging memory architectures, and how
-          modern AI systems can better use heterogeneous memory resources.
-        </p>
-        <p>
-          I also work on practical performance analysis for distributed training systems, including
-          GPU communication behavior, NCCL-based workloads, and HPC cluster tuning.
-        </p>
-      </section>
+  <!-- NEWS -->
+  <div class="section" id="news">
+    <div class="sec-label">Latest News</div>
+    <div class="news-item">
+      <span class="news-date">2026</span>
+      <div class="news-body"><span class="chip chip-paper">Paper</span><b>CXL-CCL</b> accepted at <b>ICS 2026</b> — inter-node collective GPU communication using a CXL shared memory pool.</div>
+    </div>
+    <div class="news-item">
+      <span class="news-date">Aug – Dec 2025</span>
+      <div class="news-body"><span class="chip chip-intern">Intern</span>Software Engineering Intern at <b>XConn Technologies</b> — RL for LLM post-training with shared CXL memory.</div>
+    </div>
+    <div class="news-item">
+      <span class="news-date">May – Aug 2025</span>
+      <div class="news-body"><span class="chip chip-intern">Intern</span>Research Intern at <b>ByteDance</b> — hybrid collective communication with CXL memory pool for LLM training.</div>
+    </div>
+    <div class="news-item">
+      <span class="news-date">2024</span>
+      <div class="news-body"><span class="chip chip-paper">Paper</span>Four papers accepted at <b>SC '24</b>, <b>HPCA '24</b>, <b>EuroSys '24</b>, and <b>ATC '24</b>.</div>
+    </div>
+    <div class="news-item">
+      <span class="news-date">Jun – Aug 2022</span>
+      <div class="news-body"><span class="chip chip-intern">Intern</span>Research Intern at <b>SK Hynix SOLAB</b> — data placement policy for computational SSDs.</div>
+    </div>
+    <div class="news-item">
+      <span class="news-date">Nov 2021</span>
+      <div class="news-body"><span class="chip chip-service">Service</span>Student Volunteer at <b>SC21</b>.</div>
+    </div>
+  </div>
 
-      <section id="research">
-        <h2>Research Interests</h2>
-        <ul>
-          <li>CXL memory systems and shared memory pools</li>
-          <li>Collective communication for distributed AI training</li>
-          <li>Large language model systems and infrastructure</li>
-          <li>Heterogeneous memory and memory management</li>
-          <li>High-performance computing and performance optimization</li>
+  <!-- PUBLICATIONS -->
+  <div class="section" id="publications">
+    <div class="sec-label">Publications</div>
+    <div class="pub">
+      <div class="pub-badge">ICS<br>2026</div>
+      <div>
+        <div class="pub-venue">ACM Intl. Conference on Supercomputing</div>
+        <div class="pub-title">CXL-CCL: Inter-Node Collective GPU Communication Using a CXL Shared Memory Pool</div>
+        <div class="pub-authors"><b>Dong Xu</b>, Han Meng, Xinyu Chen, Dengcheng Zhu, Wei Tang, Fei Liu, Liguang Xie, Wu Xiang, Rui Shi, Yue Li, Henry Hu, Hui Zhang, Jianping Jiang, Dong Li</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="pub-badge">SC<br>2024</div>
+      <div>
+        <div class="pub-venue">Supercomputing — High Performance Computing</div>
+        <div class="pub-title">Efficient Tensor Offloading for Large Deep Learning Model Training based on Compute Express Link</div>
+        <div class="pub-authors"><b>Dong Xu</b>, Yuan Feng, Kwangsik Shin, Daewoo Kim, Hyeran Jeon, Dong Li</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="pub-badge">HPCA<br>2024</div>
+      <div>
+        <div class="pub-venue">Intl. Symposium on High-Performance Computer Architecture</div>
+        <div class="pub-title">DyNN-Offload: Enabling Large Dynamic Neural Network Training with Learning-based Memory Management</div>
+        <div class="pub-authors">Ren Jie, <b>Dong Xu</b>, Shuangyan Yang, Christian Navasca, Chenxi Wang, Guoqing Harry Xu, Dong Li</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="pub-badge">EuroSys<br>2024</div>
+      <div>
+        <div class="pub-venue">European Conference on Computer Systems</div>
+        <div class="pub-title">Rethinking Memory Profiling and Migration for Multi-Tiered Large Memory System</div>
+        <div class="pub-authors">Ren Jie, <b>Dong Xu</b>, Ivy Peng, Junhee Ryu, Kwangsik Shin, Daewoo Kim, Dong Li</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="pub-badge">ATC<br>2024</div>
+      <div>
+        <div class="pub-venue">USENIX Annual Technical Conference</div>
+        <div class="pub-title">FlexMem: Adaptive Page Profiling and Migration for Tiered Memory</div>
+        <div class="pub-authors"><b>Dong Xu</b>, Junhee Ryu, Jinho Baek, Kwangsik Shin, Pengfei Su, Dong Li</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section" id="experience">
+    <div class="sec-label">Industry Experience</div>
+    <div class="exp-item">
+      <div class="exp-period">Aug – Dec 2025</div>
+      <div>
+        <div class="exp-company">XConn Technologies <span style="font-size:12px;color:#aaa;font-weight:400;">· San Jose, CA</span></div>
+        <div class="exp-role">Software Engineering Intern</div>
+        <ul class="exp-bullets">
+          <li>Worked on reinforcement learning for LLM post-training using a physical shared CXL memory pool.</li>
+          <li>Reduced host DRAM consumption through centralized CXL memory.</li>
+          <li>Enabled cross-node GPU-to-GPU communication through shared CXL memory.</li>
         </ul>
-      </section>
-
-      <section id="publications">
-        <h2>Selected Publications</h2>
-        <p class="section-note">Replace the entries below with your actual papers and links.</p>
-
-        <div class="pub-item">
-          <div class="pub-title">Paper Title</div>
-          <div><strong>Dong Xu</strong>, Coauthor A, Coauthor B</div>
-          <div class="meta">Conference / Journal, Year</div>
-          <div><a href="#">[PDF]</a> <a href="#">[Code]</a> <a href="#">[Slides]</a></div>
-        </div>
-
-        <div class="pub-item">
-          <div class="pub-title">Paper Title</div>
-          <div>Coauthor A, <strong>Dong Xu</strong>, Coauthor C</div>
-          <div class="meta">Conference / Journal, Year</div>
-          <div><a href="#">[PDF]</a></div>
-        </div>
-      </section>
-
-      <section id="projects">
-        <h2>Selected Projects</h2>
-
-        <div class="entry">
-          <div class="entry-title">CXL-CCL</div>
-          <div>
-            A collective communication framework that uses a shared CXL memory pool as an intermediate
-            buffer for inter-GPU communication, designed to improve bandwidth aggregation and overlap.
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry-title">LLM Training System Analysis</div>
-          <div>
-            Performance studies on communication overhead, GPU bandwidth utilization, and system bottlenecks
-            in distributed large-model training.
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry-title">Heterogeneous Memory Experiments</div>
-          <div>
-            Experimental studies on memory placement, device-aware communication, and application behavior
-            across multiple memory tiers.
-          </div>
-        </div>
-      </section>
-
-      <section id="experience">
-        <h2>Experience</h2>
-        <div class="two-col">
-          <div>
-            <div class="entry">
-              <div class="entry-title">University of California, Merced</div>
-              <div class="meta">PhD Student</div>
-              <div>
-                Research on CXL, distributed training, collective communication, and memory systems for AI workloads.
-              </div>
-            </div>
-          </div>
-          <div>
-            <div class="entry">
-              <div class="entry-title">Technical Skills</div>
-              <div>
-                Python, C/C++, PyTorch, CUDA, NCCL, MPI, Slurm, Linux, performance analysis, HPC systems.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="service">
-        <h2>Teaching and Service</h2>
-        <ul>
-          <li>Add your teaching assistant work, mentoring, or course support here.</li>
-          <li>Add paper reviewing, seminar organization, or academic service here.</li>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">May – Aug 2025</div>
+      <div>
+        <div class="exp-company">ByteDance <span style="font-size:12px;color:#aaa;font-weight:400;">· San Jose, CA</span></div>
+        <div class="exp-role">Research Intern</div>
+        <ul class="exp-bullets">
+          <li>Developed hybrid collective communication with a shared CXL memory pool for LLM training.</li>
+          <li>Integrated memory-pool communication paths with NCCL.</li>
+          <li>Improved collective communication efficiency.</li>
         </ul>
-      </section>
-
-      <section id="contact">
-        <h2>Contact</h2>
-        <p>Email: <a href="mailto:your_email@example.com">your_email@example.com</a></p>
-        <p>GitHub: <a href="https://github.com/your-github-username" target="_blank" rel="noreferrer">your-github-username</a></p>
-        <p>Google Scholar: <a href="#">Add your scholar profile</a></p>
-      </section>
+      </div>
     </div>
-  </main>
-
-  <footer>
-    <div class="container">
-      © 2026 Dong Xu. Built for GitHub Pages.
+    <div class="exp-item">
+      <div class="exp-period">Jun – Aug 2022</div>
+      <div>
+        <div class="exp-company">SK Hynix, SOLAB <span style="font-size:12px;color:#aaa;font-weight:400;">· San Jose, CA</span></div>
+        <div class="exp-role">Research Intern</div>
+        <ul class="exp-bullets">
+          <li>Designed a data placement policy for efficient parameter updates on computational SSDs.</li>
+          <li>Introduced round-robin mapping to reduce garbage collection overhead.</li>
+          <li>Achieved parameter update rates comparable to CPU-based approaches.</li>
+        </ul>
+      </div>
     </div>
-  </footer>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section" id="education">
+    <div class="sec-label">Education</div>
+    <div class="edu-row">
+      <span class="edu-period">2021 – Present</span>
+      <div>
+        <div class="edu-school">University of California, Merced</div>
+        <div class="edu-deg">Ph.D. in Computer Science</div>
+        <div class="edu-note">Advised by <a href="https://faculty.ucmerced.edu/dong-li/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid #ddd;">Prof. Dong Li (PASA Lab)</a> · Merced, CA</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <span class="edu-period">2019 – 2020</span>
+      <div>
+        <div class="edu-school">North Carolina State University</div>
+        <div class="edu-deg">Visiting Student in Computer Science</div>
+        <div class="edu-note">Advised by Prof. Xipeng Shen · Raleigh, NC</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <span class="edu-period">2016 – 2021</span>
+      <div>
+        <div class="edu-school">Huazhong University of Science and Technology</div>
+        <div class="edu-deg">Ph.D. Studies in Computer Science</div>
+        <div class="edu-note">Coursework and research completed · Wuhan, China</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <span class="edu-period">2012 – 2016</span>
+      <div>
+        <div class="edu-school">Sichuan University</div>
+        <div class="edu-deg">B.S. in Computer Science and Technology</div>
+        <div class="edu-note">Chengdu, China</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICE -->
+  <div class="section" id="service">
+    <div class="sec-label">Community Service</div>
+    <div class="service-cols">
+      <div>
+        <div class="service-group-label">Conference Service</div>
+        <ul class="service-list">
+          <li>Student Volunteer, SC21 (2021)</li>
+        </ul>
+      </div></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-left">
+    Dong Xu · <a href="https://faculty.ucmerced.edu/dong-li/" target="_blank">PASA Lab</a> · UC Merced<br>
+    <a href="mailto:dxu17@ucmerced.edu">dxu17@ucmerced.edu</a>
+  </div>
+  <div class="footer-right">Updated April 2026</div>
+</div>
+
 </body>
 </html>
